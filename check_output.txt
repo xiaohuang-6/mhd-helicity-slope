@@ -1,4 +1,4 @@
-MANIFEST: 9/9 compressed & decompressed files verified (SHA-256 + byte length)
+MANIFEST: 14/14 compressed & decompressed files verified (SHA-256 + byte length)
 ANALYTICAL: K41(p=5/3)=>q>=8/3 (2.666667)>2, IK(p=3/2)=>q>=5/2 (2.500000)>2; UV/IR thresholds m={0,1,2}=>q_crit={1,2,3} OK
 RUN pm100_rm_base : Pm=100  Rm=273.51 k_eta/k_max=3.42 t60[q_s=2.3691 q_lo=1.6937 q_hi=3.4142 kb=17 dBIC=76.89 jump=0.035] hinge[q_lo=1.7070 q_hi=3.4569 kb=17 dBIC3=80.15] late_med[q_s=1.94 q_hi=2.84 kb=16]
 RUN pm100_rm_2x   : Pm=100  Rm=474.16 k_eta/k_max=4.89 t60[q_s=2.2017 q_lo=1.0850 q_hi=2.6685 kb=10 dBIC=64.51 jump=0.038] hinge[q_lo=1.0390 q_hi=2.6584 kb=10 dBIC3=67.69] late_med[q_s=1.69 q_hi=2.67 kb=16]
@@ -6,6 +6,16 @@ RUN pm10_highrm   : Pm=10   Rm=254.12 k_eta/k_max=3.07 t60[q_s=2.6603 q_lo=2.144
 RUN pm1_highrm    : Pm=1    Rm=128.41 k_eta/k_max=1.98 t60[q_s=2.9917 q_lo=1.7370 q_hi=3.3634 kb= 9 dBIC=62.21 jump=0.007] hinge[q_lo=1.7213 q_hi=3.3654 kb= 9 dBIC3=65.83] late_med[q_s=2.86 q_hi=3.36 kb=11]
 RUN pm0p5_lt1     : Pm=0.5  Rm=142.83 k_eta/k_max=2.14 t60[q_s=2.9389 q_lo=2.3617 q_hi=3.3025 kb=11 dBIC=18.33 jump=0.078] hinge[q_lo=2.3668 q_hi=3.3025 kb=12 dBIC3=21.83] late_med[q_s=2.85 q_hi=3.35 kb=9]
 RUN pm0p2_lt1     : Pm=0.2  Rm= 66.89 k_eta/k_max=1.26 t60[q_s=3.3843 q_lo=2.4773 q_hi=3.7300 kb= 9 dBIC=37.87 jump=0.116] hinge[q_lo=2.5007 q_hi=3.7315 kb=10 dBIC3=41.35] late_med[q_s=3.22 q_hi=3.75 kb=10]
-AUDIT_SUMMARY: runs=6 snapshots=186 realiz_violations=0 max_realiz_ratio=0.977446 max_sum_err=9.59e-09 max_re_rm_err=2.00e-05 max_fit_err=3.95e-06 max_budget_rel_err=0.9839%
-TAMPER_TESTS: 12/12 rejected (fail-closed)
+SUBRANGE pm100_rm_base : [20:qs=1.81/kb=13/qh=2.51] [24:qs=1.96/kb=14/qh=2.82] [28:qs=2.12/kb=16/qh=3.27] [32:qs=2.26/kb=16/qh=3.32] [36:qs=2.37/kb=17/qh=3.46]
+SUBRANGE pm100_rm_2x   : [20:qs=1.75/kb=9/qh=2.31] [24:qs=1.89/kb=10/qh=2.47] [28:qs=2.01/kb=10/qh=2.54] [32:qs=2.12/kb=10/qh=2.62] [36:qs=2.20/kb=10/qh=2.66]
+SUBRANGE pm10_highrm   : [20:qs=2.22/kb=16/qh=3.08] [24:qs=2.35/kb=17/qh=3.51] [28:qs=2.48/kb=17/qh=3.55] [32:qs=2.58/kb=17/qh=3.49] [36:qs=2.66/kb=17/qh=3.48]
+SUBRANGE pm1_highrm    : [20:qs=2.61/kb=9/qh=3.26] [24:qs=2.74/kb=9/qh=3.27] [28:qs=2.87/kb=9/qh=3.36] [32:qs=2.95/kb=9/qh=3.37] [36:qs=2.99/kb=9/qh=3.37]
+SUBRANGE pm0p5_lt1     : [20:qs=2.65/kb=12/qh=3.34] [24:qs=2.77/kb=12/qh=3.39] [28:qs=2.86/kb=12/qh=3.39] [32:qs=2.93/kb=13/qh=3.47] [36:qs=2.94/kb=12/qh=3.30]
+SUBRANGE pm0p2_lt1     : [20:qs=3.05/kb=13/qh=4.12] [24:qs=3.18/kb=13/qh=3.99] [28:qs=3.29/kb=13/qh=3.99] [32:qs=3.36/kb=13/qh=3.95] [36:qs=3.38/kb=10/qh=3.73]
+RESCHECK pm100_res128  : Pm=100  Rm=81.51 k_nu/k_max=0.086 k_eta/k_max=1.379 drop4->36[EK=4485614.4x EM=555.6x] q_s[4..15=2.6024 4..20=2.9233 4..24=3.1828 4..36=3.9336] hinge[q_lo=2.5958 q_hi=5.7769 kb=16 dBIC3=85.46] budget=1.5184%
+RESCHECK pm1_res128    : Pm=1    Rm=35.10 k_nu/k_max=0.717 k_eta/k_max=0.782 drop4->36[EK=4517.1x EM=458.2x] q_s[4..15=2.9732 4..20=3.2218 4..24=3.4740 4..36=4.1416] hinge[q_lo=3.0460 q_hi=5.9417 kb=17 dBIC3=84.70] budget=0.9082%
+RESCHECK pm0p5_res128  : Pm=0.5  Rm=21.20 k_nu/k_max=0.771 k_eta/k_max=0.541 drop4->36[EK=7247.4x EM=2496.1x] q_s[4..15=3.5091 4..20=3.8309 4..23=4.0416 4..36=4.8705] hinge[q_lo=3.5109 q_hi=6.7440 kb=16 dBIC3=90.11] budget=0.6905%
+RESCHECK pm0p2_res128  : Pm=0.2  Rm=12.79 k_nu/k_max=0.920 k_eta/k_max=0.368 drop4->36[EK=8458.5x EM=15579.5x] q_s[4..15=3.8781 4..20=4.3556 4..15=3.8781 4..36=5.7660] hinge[q_lo=3.9271 q_hi=8.3001 kb=16 dBIC3=103.15] budget=1.1100%
+AUDIT_SUMMARY: runs=10 snapshots=310 realiz_violations=0 max_realiz_ratio=0.980201 max_sum_err=9.59e-09 max_re_rm_err=2.00e-05 max_fit_err=3.95e-06 max_budget_rel_err=1.5184%
+TAMPER_TESTS: 15/15 rejected (fail-closed)
 STATUS: PASS
